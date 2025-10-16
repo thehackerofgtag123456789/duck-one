@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Duck Coin 🦆 | The Future of Fun Crypto</title>
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: radial-gradient(circle at top, #1e3c72, #2a5298);
+      color: white;
+      margin: 0;
+      padding: 0;
+      text-align: center;
+      overflow-x: hidden;
+    }
+    header {
+      background: rgba(0, 0, 0, 0.3);
+      padding: 1.5rem;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    }
+    h1 {
+      font-size: 2.5rem;
+      margin: 0;
+    }
+    #stock {
+      font-size: 1.3rem;
+      margin-top: 0.5rem;
+      color: #ffd700;
+    }
+    main {
+      max-width: 1000px;
+      margin: 2rem auto;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 20px;
+      padding: 2rem;
+      box-shadow: 0 0 15px rgba(0,0,0,0.3);
+    }
+    .wallet {
+      font-size: 1.4rem;
+      margin-bottom: 1rem;
+    }
+    .mine {
+      font-size: 0.9rem;
+      color: #00ff99;
+      margin-bottom: 1.5rem;
+    }
+    .store {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 1.5rem;
+    }
+    .item {
+      background: rgba(255, 255, 255, 0.15);
+      border-radius: 15px;
+      padding: 1rem;
+      width: 220px;
+      transition: 0.3s;
+    }
+    .item:hover {
+      transform: scale(1.05);
+      background: rgba(255, 255, 255, 0.25);
+    }
+    .item img {
+      width: 100%;
+      border-radius: 10px;
+    }
+    .item h3 {
+      margin: 0.5rem 0;
+    }
+    .buy-btn {
+      background: #ffd700;
+      border: none;
+      padding: 0.5rem 1rem;
+      border-radius: 10px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .buy-btn:hover {
+      background: #ffe44d;
+    }
+    footer {
+      margin-top: 2rem;
+      padding: 1rem;
+      font-size: 0.9rem;
+      background: rgba(0,0,0,0.2);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>🦆 Duck Coin</h1>
+    <p id="stock">Current Price: $<span id="price">1.00</span> USD | Market Up: <span id="trend">+0%</span></p>
+  </header>
+
+  <main>
+    <div class="wallet">Your Wallet: <span id="wallet">100</span> 🪙 Duck Coins</div>
+    <div class="mine">+1 🪙 every second — keep quacking!</div>
+
+    <h2>Duck Coin Marketplace</h2>
+    <div class="store" id="store">
+      <div class="item">
+        <img src="https://images.unsplash.com/photo-1567306226416-28f0efdc88ce?auto=format&w=500" alt="Duck Plush">
+        <h3>Duck Plush</h3>
+        <p>Cost: 25 🪙</p>
+        <button class="buy-btn" onclick="buyItem(25, 'Duck Plush')">Buy</button>
+      </div>
+
+      <div class="item">
+        <img src="https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?auto=format&w=500" alt="Duck Mug">
+        <h3>Duck Mug</h3>
+        <p>Cost: 15 🪙</p>
+        <button class="buy-btn" onclick="buyItem(15, 'Duck Mug')">Buy</button>
+      </div>
+
+      <div class="item">
+        <img src="https://images.unsplash.com/photo-1579047915112-b70e45b4f69c?auto=format&w=500" alt="Duck Hat">
+        <h3>Duck Hat</h3>
+        <p>Cost: 40 🪙</p>
+        <button class="buy-btn" onclick="buyItem(40, 'Duck Hat')">Buy</button>
+      </div>
+
+      <div class="item">
+        <img src="https://images.unsplash.com/photo-1616628182508-0e93c98a84e5?auto=format&w=500" alt="Golden Duck NFT">
+        <h3>Golden Duck NFT</h3>
+        <p>Cost: 100 🪙</p>
+        <button class="buy-btn" onclick="buyItem(100, 'Golden Duck NFT')">Buy</button>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    © 2025 Duck Coin Inc. | “Invest in the Quack Future 🦆”
+  </footer>
+
+  <script>
+    let wallet = 100;
+    const walletEl = document.getElementById("wallet");
+    const priceEl = document.getElementById("price");
+    const trendEl = document.getElementById("trend");
+
+    // Auto earn 1 coin per second
+    setInterval(() => {
+      wallet += 1;
+      walletEl.textContent = wallet;
+    }, 1000);
+
+    // Fake stock price simulation
+    let price = 1.00;
+    setInterval(() => {
+      const change = (Math.random() - 0.5) * 0.05;
+      price += change;
+      price = Math.max(0.01, price);
+      priceEl.textContent = price.toFixed(2);
+      trendEl.textContent = (change >= 0 ? "+" : "") + (change * 100).toFixed(2) + "%";
+      trendEl.style.color = change >= 0 ? "#00ff99" : "#ff5555";
+    }, 3000);
+
+    // Buying items
+    function buyItem(cost, name) {
+      if (wallet >= cost) {
+        wallet -= cost;
+        walletEl.textContent = wallet;
+        alert(`You bought a ${name} for ${cost} Duck Coins!`);
+      } else {
+        alert("Not enough Duck Coins!");
+      }
+    }
+  </script>
+</body>
+</html>
